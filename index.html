@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0e12">
+  <title>RELIC ASCENT — Ancient Ruins Climber</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Decorative Stone Pillars for Desktop Wide Screens -->
+    <aside class="stone-pillar stone-pillar-left" aria-hidden="true">
+      <div class="pillar-cap"></div>
+      <div class="pillar-shaft">
+        <div class="pillar-carving"></div>
+        <div class="pillar-glow"></div>
+      </div>
+      <div class="pillar-base"></div>
+    </aside>
+
+    <!-- Main 9:16 Game Viewport -->
+    <main class="stage-frame">
+      <canvas id="gameCanvas" width="270" height="480"></canvas>
+
+      <!-- Top Utility Controls (Fullscreen & Audio) -->
+      <div class="top-controls">
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle Sound" title="Suara">
+          <svg viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true">
+            <path class="icon-speaker" fill="currentColor" d="M2 6h3l4-3v10L5 10H2V6zm9 0h1v4h-1V6zm2-2h1v8h-1V4z"/>
+          </svg>
+        </button>
+        <button id="fullscreenBtn" class="icon-btn" type="button" aria-label="Fullscreen" title="Layar Penuh">
+          <svg viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="currentColor" d="M2 2h4v2H4v2H2V2zm8 0h4v4h-2V4h-2V2zM2 10h2v2h2v2H2v-4zm10 2v-2h2v4h-4v-2h2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Title Overlay -->
+      <section id="titleOverlay" class="overlay overlay-title" aria-label="Layar Judul">
+        <div class="title-spacer-top"></div>
+        <div class="title-actions">
+          <button id="startBtn" class="pixel-btn pixel-btn-primary" type="button">
+            TAP TO PLAY
+          </button>
+          <p class="controls-hint">A/D atau Panah: Gerak &bull; Spasi/W/J: Lompat &amp; Dash-Slash</p>
+        </div>
+        <div class="watermark">MADE BY LANGZZZ</div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="gameOverOverlay" class="overlay overlay-gameover hidden" aria-label="Game Over">
+        <div class="gameover-card">
+          <h2 class="go-heading">RUNTUH!</h2>
+          <div class="go-stats">
+            <div class="go-stat-row">
+              <span class="go-label">KETINGGIAN</span>
+              <span id="goHeight" class="go-value">0m</span>
+            </div>
+            <div class="go-stat-row">
+              <span class="go-label">TERTINGGI</span>
+              <span id="goBestHeight" class="go-value">0m</span>
+            </div>
+            <div class="go-stat-row">
+              <span class="go-label">SKOR AKHIR</span>
+              <span id="goScore" class="go-value accent">0</span>
+            </div>
+            <div class="go-stat-row">
+              <span class="go-label">REKOR SKOR</span>
+              <span id="goBestScore" class="go-value">0</span>
+            </div>
+          </div>
+          <div id="newRecordBadge" class="record-badge hidden">REKOR BARU!</div>
+          <button id="retryBtn" class="pixel-btn pixel-btn-primary" type="button">
+            MAIN LAGI
+          </button>
+          <p class="controls-hint">Tap layar atau tekan Spasi</p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="stone-pillar stone-pillar-right" aria-hidden="true">
+      <div class="pillar-cap"></div>
+      <div class="pillar-shaft">
+        <div class="pillar-carving"></div>
+        <div class="pillar-glow"></div>
+      </div>
+      <div class="pillar-base"></div>
+    </aside>
+
+    <!-- Touch Controls (Anchored edge-to-edge for mobile ergonomics) -->
+    <div id="touchControls" class="touch-controls" aria-hidden="true">
+      <div id="dpadZone" class="dpad-zone">
+        <div id="btnLeft" class="touch-btn touch-dir">
+          <span class="arrow-glyph">&lt;</span>
+        </div>
+        <div id="btnRight" class="touch-btn touch-dir">
+          <span class="arrow-glyph">&gt;</span>
+        </div>
+      </div>
+      <div id="btnAction" class="touch-btn touch-action">
+        <span class="action-glyph">SLASH</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
