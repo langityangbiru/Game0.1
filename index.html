@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d0e12">
-  <title>RELIC ASCENT — Ancient Ruins Climber</title>
+  <title>RELIC ASCENT — Pemanjat Reruntuhan Kuno</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,35 +24,117 @@
     <main class="stage-frame">
       <canvas id="gameCanvas" width="270" height="480"></canvas>
 
-      <!-- Top Utility Controls (Fullscreen & Audio) -->
+      <!-- Top Utility Controls (Pause, Fullscreen & Audio) -->
       <div class="top-controls">
-        <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle Sound" title="Suara">
+        <button id="pauseBtn" class="icon-btn hidden" type="button" aria-label="Jeda" title="Jeda (Esc/P)">
+          <svg viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="currentColor" d="M3 2h4v12H3V2zm6 0h4v12H9V2z"/>
+          </svg>
+        </button>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="Suara" title="Suara">
           <svg viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true">
             <path class="icon-speaker" fill="currentColor" d="M2 6h3l4-3v10L5 10H2V6zm9 0h1v4h-1V6zm2-2h1v8h-1V4z"/>
           </svg>
         </button>
-        <button id="fullscreenBtn" class="icon-btn" type="button" aria-label="Fullscreen" title="Layar Penuh">
+        <button id="fullscreenBtn" class="icon-btn" type="button" aria-label="Layar Penuh" title="Layar Penuh">
           <svg viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true">
             <path fill="currentColor" d="M2 2h4v2H4v2H2V2zm8 0h4v4h-2V4h-2V2zM2 10h2v2h2v2H2v-4zm10 2v-2h2v4h-4v-2h2z"/>
           </svg>
         </button>
       </div>
 
+      <button id="skipTutorialBtn" class="skip-tutorial-btn hidden" type="button">LEWATI TUTORIAL</button>
+
       <!-- Title Overlay -->
       <section id="titleOverlay" class="overlay overlay-title" aria-label="Layar Judul">
         <div class="title-spacer-top"></div>
         <div class="title-actions">
           <button id="startBtn" class="pixel-btn pixel-btn-primary" type="button">
-            TAP TO PLAY
+            TAP UNTUK MAIN
           </button>
-          <p class="controls-hint">A/D atau Panah: Gerak &bull; Spasi/W/J: Lompat &amp; Dash-Slash</p>
+          <button id="dailyBtn" class="pixel-btn pixel-btn-daily" type="button">
+            HARIAN <span id="dailyBtnSub" class="btn-sub"></span>
+          </button>
+          <div class="title-secondary-row">
+            <button id="scarfMenuBtn" class="pixel-btn pixel-btn-secondary" type="button">
+              SYAL
+            </button>
+            <button id="achMenuBtn" class="pixel-btn pixel-btn-secondary" type="button">
+              PRESTASI
+            </button>
+            <button id="titleSettingsBtn" class="pixel-btn pixel-btn-secondary" type="button">
+              ATUR
+            </button>
+          </div>
+          <p class="controls-hint">A/D atau Panah: Gerak &bull; Spasi/W/J: Lompat &amp; Tebas</p>
         </div>
         <div class="watermark">MADE BY LANGZZZ</div>
       </section>
 
+      <!-- Pause Overlay -->
+      <section id="pauseOverlay" class="overlay overlay-modal hidden" aria-label="Permainan Dijeda">
+        <div class="modal-card">
+          <h2 class="modal-heading">JEDA</h2>
+          <div class="modal-actions">
+            <button id="resumeBtn" class="pixel-btn pixel-btn-primary" type="button">LANJUT</button>
+            <button id="pauseRestartBtn" class="pixel-btn pixel-btn-secondary" type="button">ULANGI</button>
+            <button id="pauseSettingsBtn" class="pixel-btn pixel-btn-secondary" type="button">PENGATURAN</button>
+            <button id="pauseMenuBtn" class="pixel-btn pixel-btn-ghost" type="button">MENU UTAMA</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Overlay -->
+      <section id="settingsOverlay" class="overlay overlay-modal hidden" aria-label="Pengaturan">
+        <div class="modal-card">
+          <h2 class="modal-heading">PENGATURAN</h2>
+          <div class="settings-list">
+            <div class="setting-row">
+              <span class="setting-label">MUSIK</span>
+              <button id="optMusicBtn" class="toggle-btn" type="button">NYALA</button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">SFX</span>
+              <button id="optSfxBtn" class="toggle-btn" type="button">NYALA</button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">GUNCANGAN LAYAR</span>
+              <button id="optShakeBtn" class="toggle-btn" type="button">NYALA</button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">EFEK KILAT</span>
+              <button id="optLightningBtn" class="toggle-btn" type="button">PENUH</button>
+            </div>
+          </div>
+          <button id="settingsBackBtn" class="pixel-btn pixel-btn-secondary" type="button">KEMBALI</button>
+        </div>
+      </section>
+
+      <!-- Achievements & Cumulative Stats Overlay -->
+      <section id="achievementsOverlay" class="overlay overlay-modal hidden" aria-label="Pencapaian">
+        <div class="modal-card modal-card-wide">
+          <h2 class="modal-heading">PENCAPAIAN</h2>
+          <div id="cumStatsBox" class="cum-stats-grid"></div>
+          <div id="achProgressLabel" class="ach-progress-label">0 / 12 TERBUKA</div>
+          <div id="achList" class="ach-list"></div>
+          <button id="achBackBtn" class="pixel-btn pixel-btn-secondary" type="button">KEMBALI</button>
+        </div>
+      </section>
+
+      <!-- Scarf Cosmetics Overlay -->
+      <section id="scarfOverlay" class="overlay overlay-modal hidden" aria-label="Pilih Syal">
+        <div class="modal-card modal-card-wide">
+          <h2 class="modal-heading">WARNA SYAL</h2>
+          <div id="scarfShardInfo" class="ach-progress-label">TOTAL SERPIHAN: 0</div>
+          <div id="scarfList" class="scarf-list"></div>
+          <button id="scarfBackBtn" class="pixel-btn pixel-btn-secondary" type="button">KEMBALI</button>
+        </div>
+      </section>
+
       <!-- Game Over Overlay -->
-      <section id="gameOverOverlay" class="overlay overlay-gameover hidden" aria-label="Game Over">
+      <section id="gameOverOverlay" class="overlay overlay-gameover hidden" aria-label="Permainan Selesai">
         <div class="gameover-card">
+          <div id="goModeTag" class="mode-tag hidden">TANTANGAN HARIAN</div>
           <h2 class="go-heading">RUNTUH!</h2>
           <div class="go-stats">
             <div class="go-stat-row">
@@ -72,11 +154,38 @@
               <span id="goBestScore" class="go-value">0</span>
             </div>
           </div>
+          <div class="go-substats">
+            <div class="go-mini">
+              <span class="go-mini-lbl">KOMBO MAKS</span>
+              <span id="goMaxCombo" class="go-mini-val">0x</span>
+            </div>
+            <div class="go-mini">
+              <span class="go-mini-lbl">SERPIHAN</span>
+              <span id="goShards" class="go-mini-val">0</span>
+            </div>
+            <div class="go-mini">
+              <span class="go-mini-lbl">MUSUH</span>
+              <span id="goEnemies" class="go-mini-val">0</span>
+            </div>
+            <div class="go-mini">
+              <span class="go-mini-lbl">DURASI</span>
+              <span id="goDuration" class="go-mini-val">00:00</span>
+            </div>
+            <div class="go-mini go-mini-wide">
+              <span class="go-mini-lbl">BERKAH</span>
+              <span id="goBlessings" class="go-mini-val">-</span>
+            </div>
+          </div>
           <div id="newRecordBadge" class="record-badge hidden">REKOR BARU!</div>
-          <button id="retryBtn" class="pixel-btn pixel-btn-primary" type="button">
-            MAIN LAGI
-          </button>
-          <p class="controls-hint">Tap layar atau tekan Spasi</p>
+          <div class="go-actions">
+            <button id="retryBtn" class="pixel-btn pixel-btn-primary" type="button">
+              MAIN LAGI
+            </button>
+            <button id="goMenuBtn" class="pixel-btn pixel-btn-ghost" type="button">
+              MENU
+            </button>
+          </div>
+          <p class="controls-hint">Tekan Spasi untuk main lagi</p>
         </div>
       </section>
     </main>
@@ -101,7 +210,7 @@
         </div>
       </div>
       <div id="btnAction" class="touch-btn touch-action">
-        <span class="action-glyph">SLASH</span>
+        <span class="action-glyph">TEBAS</span>
       </div>
     </div>
   </div>
